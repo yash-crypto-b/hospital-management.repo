@@ -1,25 +1,56 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import{
+  BrowserRouter as Router,
+  Routes , Route,
+  Link , useNavigate
+}from 'react-router-dom';
+import Appointments
+from './components/Appointments';
+import Doctors from './components/Doctors';
+import Patients from './components/Patients';
+import './App.css'
+const App =()=>{
+  const isLinkActive =(path)=>{
+    window.location.pathname === path;
+    return(
+     <Router>
+      <div className ="container"> 
+        <h1 style={{color:"green"}}>
+          HOSPITYA
+        </h1>
+        <nav>
+          <ul>
+            <li className={isLinkActive('./appointment')? 'active' :''}>
+            <link to = "/appointments">Appointments</link>
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+            </li>
+            <li className={isLinkActive('/doctors')}>Doctors</li>
+            <li className={isLinkActive('/patietns')?'active' : ''}>
+              <link to ="patients">Patients</link>
+            </li>
+          </ul>
+        </nav>
+        <Routes>
+          <Route path="/" element={<Appointments/>}>
 
+          </Route>
+          <Route path="/appointments" element={<Appointments/>}>
+
+          </Route>
+          <Route path="/doctors" element={<Doctor/>}>
+
+          </Route>
+          <Route path="/patients" elements={<Patients/>}></Route>
+        </Routes>
+        
+          
+        
+      
+
+      </div>
+     </Router>
+    );
+};
+};
 export default App;
+
